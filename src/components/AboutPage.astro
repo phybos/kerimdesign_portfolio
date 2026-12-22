@@ -1,0 +1,146 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { t, type Lang } from "../data/site";
+
+export function getStaticPaths() {
+    return [
+        { params: { lang: "ru" }, props: { lang: "ru" } },
+        { params: { lang: "en" }, props: { lang: "en" } },
+    ];
+}
+const { lang } = Astro.props as { lang: Lang };
+const tr = t[lang];
+const prefix = lang === "ru" ? "" : "/en";
+
+const bio =
+    lang === "ru"
+        ? "Я Керим Новрузов — продуктовый дизайнер с 4+ годами коммерческого опыта: финтех, AI-платформы, enterprise-системы и телемедицина. В дизайне с 2019 года: графика → веб → продукт. Проектирую сложные интерфейсы и дизайн-системы на токенах, опираюсь на исследования и метрики, понимаю фронтенд и собираю интерфейсы в коде с AI-агентами."
+        : "I'm Kerim Novruzov, a product designer with 4+ years of commercial experience across fintech, AI platforms, enterprise systems and telemedicine. I've been designing since 2019: graphics → web → product. I build complex interfaces and token-based design systems grounded in research and metrics, and I ship interfaces in code with AI agents.";
+
+const timeline =
+    lang === "ru"
+        ? [
+              {
+                  date: "2026 — н.в.",
+                  title: "Gloorpy AI",
+                  body: "Продуктовый дизайнер локальной AI-платформы для бизнеса: UX/UI, исследования, дизайн-система и AI-assisted Development.",
+              },
+              {
+                  date: "2025 — 2026",
+                  title: "DECK",
+                  body: "Product-дизайнер корпоративного ПО (AIR и AUTH): B2B-сценарии, дизайн-система и автоматизация Design Tokens Pipeline.",
+              },
+              {
+                  date: "2025",
+                  title: "Первичный приём",
+                  body: "Телемедицина: мобильное приложение для пациентов и веб-интерфейс для врачей, сквозные пользовательские сценарии.",
+              },
+              {
+                  date: "2024 — 2025",
+                  title: "Robokassa",
+                  body: "Редизайн лендинга и платёжного интерфейса, продуктовые метрики и UI Kit.",
+              },
+              {
+                  date: "2023 — 2024",
+                  title: "Bank RBK",
+                  body: "Communication/product-дизайн, 3D-библиотека и motion-паттерны для бренда.",
+              },
+              {
+                  date: "2022 — 2023",
+                  title: "Гутдизайн",
+                  body: "UX/UI веб-интерфейсов, лендингов и магазинов; реализация на Tilda, Webflow и Framer.",
+              },
+          ]
+        : [
+              {
+                  date: "2026 — now",
+                  title: "Gloorpy AI",
+                  body: "Product designer on a local AI platform for business: UX/UI, research, design system and AI-assisted development.",
+              },
+              {
+                  date: "2025 — 2026",
+                  title: "DECK",
+                  body: "Product designer on enterprise software (AIR and AUTH): B2B flows, design system and an automated design tokens pipeline.",
+              },
+              {
+                  date: "2025",
+                  title: "Pervichny Priyom",
+                  body: "Telemedicine: patient mobile app and doctor web interface, end-to-end user flows.",
+              },
+              {
+                  date: "2024 — 2025",
+                  title: "Robokassa",
+                  body: "Landing and payment interface redesign, product metrics and a UI kit.",
+              },
+              {
+                  date: "2023 — 2024",
+                  title: "Bank RBK",
+                  body: "Communication/product design, a 3D library and motion patterns for the brand.",
+              },
+              {
+                  date: "2022 — 2023",
+                  title: "Gutdesign",
+                  body: "UX/UI for web interfaces, landing pages and stores; implementation in Tilda, Webflow and Framer.",
+              },
+          ];
+---
+
+<Layout lang={lang} title={lang === "ru" ? "Обо мне" : "About"}>
+    <a class="back-link" href={prefix || "/"}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13 8H3" />
+            <path d="M7.5 3.5 3 8l4.5 4.5" />
+        </svg>
+        {tr.nav.home}
+    </a>
+
+    <section class="about" style="margin-bottom:0">
+        <p class="section-label">About</p>
+        <p class="about__text rb-reveal">
+            <span class="signature">{tr.about.name}</span>
+            <span class="dim"> — {bio}</span>
+        </p>
+    </section>
+
+    <section style="margin-top:72px">
+        <p class="section-label">{lang === "ru" ? "Опыт" : "Experience"}</p>
+        <ul class="services__list rb-reveal" style="margin-top:18px">
+            {timeline.map((item) => (
+                <li class="service">
+                    <span
+                        class="service__num"
+                        style="grid-column:1/-1;color:var(--ink-40)"
+                    >
+                        {item.date}
+                    </span>
+                    <h3
+                        class="service__name"
+                        style="grid-column:1/-1;margin-top:4px"
+                    >
+                        {item.title}
+                    </h3>
+                    <p class="service__desc" style="grid-column:1/-1">
+                        {item.body}
+                    </p>
+                </li>
+            ))}
+        </ul>
+    </section>
+
+    <section style="margin-top:72px">
+        <p class="section-label">{lang === "ru" ? "Контакты" : "Contact"}</p>
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:8px;font-size:18px">
+            <a class="lnk" href="mailto:hello@kerimdesign.ru">
+                hello@kerimdesign.ru
+            </a>
+            <a
+                class="lnk"
+                href="https://t.me/owerfl"
+                target="_blank"
+                rel="noopener"
+            >
+                t.me/owerfl
+            </a>
+        </div>
+    </section>
+</Layout>

@@ -1,88 +1,258 @@
 ---
-import '@fontsource/manrope/400.css'
-import '@fontsource/manrope/500.css'
-import '@fontsource/manrope/600.css'
-import '@fontsource/manrope/700.css'
-import '@fontsource/bricolage-grotesque/500.css'
-import '@fontsource/bricolage-grotesque/600.css'
-import '@fontsource/cormorant-garamond/400.css'
-import '@fontsource/cormorant-garamond/500.css'
-import '@fontsource/cormorant-garamond/400-italic.css'
-import '../styles/global.css'
-import NavBar from '../components/NavBar.astro'
-import Footer from '../components/Footer.astro'
+import "../styles/global.css";
+import { t, works, type Lang } from "../data/site";
 
 interface Props {
-  title: string
-  description?: string
-  ogImage?: string
+    lang: Lang;
+    title?: string;
+    description?: string;
 }
 
-const {
-  title,
-  description = 'Керим Новрузов — продуктовый дизайнер. Кейсы, заметки о продуктовом дизайне и UX/UI.',
-  ogImage = '/images/og.svg',
-} = Astro.props
-
-const fullTitle = title === 'Керим Новрузов' ? title : `${title} — Керим Новрузов`
+const { lang, title, description } = Astro.props;
+const tr = t[lang];
+const pageTitle = title ?? tr.meta.title;
+const pageDesc = description ?? tr.meta.description;
+const prefix = lang === "ru" ? "" : "/en";
 ---
 
 <!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#da755b" />
-    <title>{fullTitle}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null
-      const theme = stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-      document.documentElement.setAttribute('data-theme', theme)
-    </script>
-  </head>
-  <body class="min-h-[100dvh] overflow-x-hidden antialiased">
-    <NavBar />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+<html lang={lang}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDesc} />
+        <link rel="icon" href="/ref/assets/img/favicon.png" />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            crossorigin
+            href="/ref/assets/fonts/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2"
+        />
+        <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            crossorigin
+            href="/ref/assets/fonts/zmjM2ePSvHOZ43x5hgbOQjVZPRM.woff2"
+        />
+        <script is:inline src="/ref/assets/js/gsap.min.js"></script>
+    </head>
+    <body>
+        <main class="page">
+            <header class="statusbar" id="top">
+                <div class="statusbar__row">
+                    <div class="statusbar__side statusbar__side--start">
+                        <div class="status">
+                            <span class="status__dot" aria-hidden="true"></span>
+                            <p class="status__label">{tr.status}</p>
+                        </div>
+                    </div>
+                    <div class="statusbar__side statusbar__side--end">
+                        <p class="statusbar__city">{tr.city}</p>
+                    </div>
+                    <span class="statusbar__divider" aria-hidden="true"></span>
+                    <p class="clock" id="clock" aria-label="Current time">
+                        --:--:--
+                    </p>
+                    <div class="lang-toggle" role="group" aria-label="Language">
+                        <button
+                            type="button"
+                            data-lang-toggle="ru"
+                            class:list={[
+                                "lang-btn",
+                                lang === "ru" && "lang-active",
+                            ]}
+                            aria-pressed={lang === "ru"}
+                        >
+                            RU
+                        </button>
+                        <span aria-hidden="true">/</span>
+                        <button
+                            type="button"
+                            data-lang-toggle="en"
+                            class:list={[
+                                "lang-btn",
+                                lang === "en" && "lang-active",
+                            ]}
+                            aria-pressed={lang === "en"}
+                        >
+                            EN
+                        </button>
+                    </div>
+                </div>
+            </header>
 
-    <script>
-      import { animate, onScroll, stagger } from 'animejs'
+            <slot />
 
-      function reveal() {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        const elements = document.querySelectorAll<HTMLElement>('.will-reveal')
-        if (!elements.length) return
-        if (reduce) {
-          elements.forEach(el => {
-            el.style.opacity = '1'
-            el.style.transform = 'none'
-            el.style.filter = 'none'
-          })
-          return
-        }
-        animate(elements, {
-          opacity: [0.001, 1],
-          translateY: [20, 0],
-          filter: ['blur(4px)', 'blur(0px)'],
-          duration: 300,
-          delay: stagger(120),
-          ease: 'cubicBezier(0.25, 0.1, 0.25, 1)',
-          autoplay: onScroll({ threshold: 0.08 }),
-        })
-      }
+            <footer class="services">
+                <p class="section-label">{tr.servicesTitle}</p>
+                <ul class="services__list">
+                    {tr.services.map((s, i) => (
+                        <li class="service">
+                            <span class="service__num">0{i + 1}</span>
+                            <h3 class="service__name">{s.name}</h3>
+                            <p class="service__desc">{s.desc}</p>
+                        </li>
+                    ))}
+                </ul>
+                <div class="page-cta">
+                    <a
+                        class="btn"
+                        href="mailto:hello@kerimdesign.ru"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <span class="btn__shine" aria-hidden="true"></span>
+                        <span class="btn__label">{tr.cta}</span>
+                    </a>
+                </div>
+                <div
+                    class="footer-links"
+                    style="margin-top:48px;display:flex;gap:20px;align-items:center;flex-wrap:wrap"
+                >
+                    <a
+                        class="section-label section-label--link"
+                        href="mailto:hello@kerimdesign.ru"
+                    >
+                        hello@kerimdesign.ru
+                    </a>
+                    <a
+                        class="section-label section-label--link"
+                        href="https://t.me/owerfl"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Telegram
+                    </a>
+                </div>
+            </footer>
+        </main>
 
-      reveal()
-      document.addEventListener('astro:page-load', reveal)
-    </script>
-  </body>
+        <!-- Project sheet templates shared across pages -->
+        {works.map((work) => {
+            const info = tr.cases[work.slug];
+            return (
+                <template id={`detail-${work.slug}`} data-title={info.title}>
+                    <header class="sheet__block sheet__head">
+                        <h2 class="sheet__title">{info.title}</h2>
+                    </header>
+                    {info.about.map((p) => (
+                        <div class="sheet__block sheet__row">
+                            <span class="sheet__label">{tr.labels.about}</span>
+                            <div class="sheet__cell">
+                                <p>{p}</p>
+                            </div>
+                        </div>
+                    ))}
+                    <div class="sheet__block sheet__row sheet__row--gap">
+                        <span class="sheet__label">{tr.labels.details}</span>
+                        <div class="sheet__cell">
+                            <p class="sheet__line sheet__fact">
+                                <span class="sheet__key">{tr.labels.role}</span>
+                                {info.role}
+                            </p>
+                            {info.client && (
+                                <p class="sheet__line sheet__fact">
+                                    <span class="sheet__key">
+                                        {tr.labels.client}
+                                    </span>
+                                    {info.client}
+                                </p>
+                            )}
+                            {info.with && (
+                                <p class="sheet__line sheet__fact">
+                                    <span class="sheet__key">
+                                        {tr.labels.with}
+                                    </span>
+                                    {info.with}
+                                </p>
+                            )}
+                            {info.type && (
+                                <p class="sheet__line sheet__fact">
+                                    <span class="sheet__key">
+                                        {tr.labels.type}
+                                    </span>
+                                    {info.type}
+                                </p>
+                            )}
+                            {info.year && (
+                                <p class="sheet__line sheet__fact">
+                                    <span class="sheet__key">
+                                        {tr.labels.year}
+                                    </span>
+                                    {info.year}
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                    {info.live && (
+                        <div class="sheet__block sheet__row sheet__row--gap">
+                            <span class="sheet__label">
+                                {tr.labels.elsewhere}
+                            </span>
+                            <div class="sheet__cell">
+                                <p class="sheet__line">
+                                    <a
+                                        class="sheet__link"
+                                        href={info.live.url}
+                                        target="_blank"
+                                        rel="noopener"
+                                    >
+                                        {tr.labels.live}
+                                    </a>
+                                    <span class="sheet__dim">
+                                        , {info.live.label}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    )}
+                    {work.slug === "museum-villa" && (
+                        <div class="sheet__block sheet__shots">
+                            {[1, 2, 3, 4, 5].map((n) => (
+                                <img
+                                    src={`/ref/assets/img/projects/museum-villa-${n}.webp`}
+                                    alt=""
+                                    loading="lazy"
+                                    decoding="async"
+                                />
+                            ))}
+                        </div>
+                    )}
+                </template>
+            );
+        })}
+
+        <div class="sheet" id="sheet" hidden>
+            <div class="sheet__veil" id="sheet-veil"></div>
+            <aside
+                class="sheet__panel"
+                id="sheet-panel"
+                role="dialog"
+                aria-modal="true"
+                tabindex="-1"
+            >
+                <button
+                    class="sheet__close"
+                    type="button"
+                    id="sheet-close"
+                    aria-label="Close project"
+                >
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M4 4l8 8M12 4l-8 8" />
+                    </svg>
+                </button>
+                <div class="sheet__scroll" id="sheet-scroll">
+                    <div class="sheet__hero" id="sheet-hero"></div>
+                    <div class="sheet__body" id="sheet-body"></div>
+                </div>
+            </aside>
+        </div>
+
+        <script>
+            import "../scripts/site.js";
+        </script>
+    </body>
 </html>

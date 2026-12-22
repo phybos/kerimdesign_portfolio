@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { t, articles, type Lang } from '../data/site'
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ru' }, props: { lang: 'ru' } }, { params: { lang: 'en' }, props: { lang: 'en' } }]
+}
+const { lang } = Astro.props as { lang: Lang }
+const tr = t[lang]
+const prefix = lang === 'ru' ? '' : '/en'
+const posts = articles[lang]
+---
+
+<Layout lang={lang} title={tr.blog.title}>
+  <a class="back-link" href={prefix || '/'}>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3"/><path d="M7.5 3.5 3 8l4.5 4.5"/></svg>
+    {tr.nav.home}
+  </a>
+
+  <section class="about" style="margin-bottom:56px">
+    <p class="section-label">{tr.blog.title}</p>
+    <p class="about__text rb-reveal" style="margin-top:14px"><span class="dim">{tr.blog.intro}</span></p>
+  </section>
+
+  <section class="articles">
+    {posts.map(post => (
+      <a class="article-row rb-reveal" href={`${prefix}/blog/${post.slug}`}>
+        <span class="article-row__meta"><span>{post.category}</span><span>·</span><span>{post.date}</span></span>
+        <h2 class="article-row__title">{post.title}</h2>
+        <p class="article-row__excerpt">{post.excerpt}</p>
+      </a>
+    ))}
+  </section>
+
+  <p class="article-empty">{tr.blog.empty}</p>
+</Layout>
