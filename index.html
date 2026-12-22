@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка GitHub Pages — kerimdesign.ru</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font: 16px/1.6 system-ui, -apple-system, sans-serif;
+      background: #f9f9f9;
+      color: #1a1a1a;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #141414; color: #f0f0f0; }
+    }
+    .card {
+      width: min(92vw, 520px);
+      padding: 32px;
+      border: 1px solid #ddd;
+      border-radius: 14px;
+      background: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .card { border-color: #333; background: #1e1e1e; }
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p { margin: 0 0 20px; opacity: .75; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; }
+    dt { opacity: .6; }
+    dd { margin: 0; font-family: ui-monospace, monospace; word-break: break-all; }
+    .ok { color: #16803c; font-weight: 600; }
+    .warn { color: #c26a00; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>GitHub Pages работает</h1>
+    <p>Тестовая страница для проверки привязки домена <code>kerimdesign.ru</code>.</p>
+    <dl>
+      <dt>Домен</dt><dd id="host">—</dd>
+      <dt>Протокол</dt><dd id="proto">—</dd>
+      <dt>HTTPS</dt><dd id="https">—</dd>
+      <dt>Загружено</dt><dd id="time">—</dd>
+    </dl>
+  </main>
+  <script>
+    document.getElementById('host').textContent = location.host;
+    document.getElementById('proto').textContent = location.protocol;
+    const https = document.getElementById('https');
+    https.textContent = location.protocol === 'https:' ? 'Включён' : 'Нет (включите Enforce HTTPS)';
+    https.className = location.protocol === 'https:' ? 'ok' : 'warn';
+    document.getElementById('time').textContent = new Date().toLocaleString('ru-RU');
+  </script>
+</body>
+</html>
