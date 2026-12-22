@@ -1,0 +1,100 @@
+---
+const path = Astro.url.pathname
+const links = [
+  { href: '/', label: 'Главная' },
+  { href: '/cases', label: 'Кейсы' },
+  { href: '/blog', label: 'Блог' },
+]
+---
+
+<header class="relative z-20">
+  <nav class="container flex items-center justify-between gap-4 py-5 md:py-7" aria-label="Основная навигация">
+    <a href="/" class="flex items-baseline gap-2 text-base font-bold tracking-tight md:text-lg">
+      <span class="text-coral">kerim</span><span>design</span>
+    </a>
+
+    <div class="hidden items-center gap-8 text-sm font-medium md:flex">
+      {links.map(link => (
+        <a
+          href={link.href}
+          class:list={[
+            'transition-opacity duration-150 hover:opacity-60',
+            path === link.href || (link.href !== '/' && path.startsWith(link.href))
+              ? 'text-coral'
+              : '',
+          ]}
+          aria-current={path === link.href ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="theme-toggle"
+        type="button"
+        class="flex size-9 items-center justify-center rounded-xl bg-subtle transition-transform duration-150 hover:scale-[1.04] active:scale-[0.96]"
+        aria-label="Переключить тему"
+        title="Переключить тему"
+      >
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="flex size-9 items-center justify-center rounded-xl bg-subtle md:hidden"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-[var(--zen-border)] md:hidden">
+    <div class="container flex flex-col gap-1 py-4">
+      {links.map(link => (
+        <a
+          href={link.href}
+          class:list={[
+            'rounded-xl px-4 py-3 text-sm font-medium transition-colors hover:bg-subtle',
+            path === link.href ? 'text-coral' : '',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('theme-toggle')
+  toggle?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme')
+    const next = current === 'dark' ? 'light' : 'dark'
+    document.documentElement.setAttribute('data-theme', next)
+    localStorage.setItem('theme', next)
+  })
+
+  const menuToggle = document.getElementById('menu-toggle')
+  const mobileMenu = document.getElementById('mobile-menu')
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.toggle('hidden') === false
+    menuToggle.setAttribute('aria-expanded', String(isOpen))
+  })
+  mobileMenu?.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden')
+      menuToggle?.setAttribute('aria-expanded', 'false')
+    })
+  )
+</script>

@@ -1,0 +1,84 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { posts } from "../../data/posts";
+
+const categories = [...new Set(posts.map((p) => p.category))];
+---
+
+<Layout
+    title="Блог"
+    description="Заметки о продуктовом дизайне, UX/UI, дизайн-системах и работе с интерфейсами."
+>
+    <section class="container pt-16 md:pt-24">
+        <p class="will-reveal text-xs font-semibold uppercase tracking-[0.2em] text-coral">
+            Заметки
+        </p>
+        <h1 class="will-reveal font-display mt-3 max-w-3xl text-5xl leading-[0.98] font-medium md:text-7xl">
+            Размышления о <span class="italic text-coral">дизайне</span>
+        </h1>
+        <p class="will-reveal mt-6 max-w-xl text-base opacity-75">
+            Короткие статьи о решениях, которые принимаю в работе: от
+            микротекстов до дизайн-систем и метрик.
+        </p>
+        <div class="will-reveal mt-8 flex flex-wrap gap-2">
+            {categories.map((category) => (
+                <span class="rounded-full bg-subtle px-3 py-1 text-xs font-medium opacity-80">
+                    {category}
+                </span>
+            ))}
+        </div>
+    </section>
+
+    <section class="container mt-14">
+        <div class="divide-y divide-[var(--zen-border)] border-y border-[var(--zen-border)]">
+            {posts.map((post) => (
+                <a
+                    href={`/blog/${post.slug}`}
+                    class="will-reveal group flex flex-col gap-3 py-8 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10"
+                >
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-3 text-xs">
+                            <span class="font-semibold uppercase tracking-wider text-coral">
+                                {post.category}
+                            </span>
+                            <span class="opacity-45">·</span>
+                            <time datetime={post.date} class="opacity-60">
+                                {new Date(post.date).toLocaleDateString(
+                                    "ru-RU",
+                                    {
+                                        day: "numeric",
+                                        month: "long",
+                                        year: "numeric",
+                                    },
+                                )}
+                            </time>
+                        </div>
+                        <h2 class="font-accent mt-2 text-2xl font-semibold transition-colors group-hover:text-coral md:text-3xl">
+                            {post.title}
+                        </h2>
+                        <p class="mt-2 max-w-2xl text-sm leading-relaxed opacity-75">
+                            {post.excerpt}
+                        </p>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-3 text-xs opacity-60">
+                        <span>{post.readingTime}</span>
+                        <svg
+                            class="size-4 text-coral transition-transform duration-200 group-hover:translate-x-1"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M5 12h14m-6-6 6 6-6 6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </div>
+                </a>
+            ))}
+        </div>
+    </section>
+</Layout>

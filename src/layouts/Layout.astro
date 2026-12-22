@@ -1,0 +1,88 @@
+---
+import '@fontsource/manrope/400.css'
+import '@fontsource/manrope/500.css'
+import '@fontsource/manrope/600.css'
+import '@fontsource/manrope/700.css'
+import '@fontsource/bricolage-grotesque/500.css'
+import '@fontsource/bricolage-grotesque/600.css'
+import '@fontsource/cormorant-garamond/400.css'
+import '@fontsource/cormorant-garamond/500.css'
+import '@fontsource/cormorant-garamond/400-italic.css'
+import '../styles/global.css'
+import NavBar from '../components/NavBar.astro'
+import Footer from '../components/Footer.astro'
+
+interface Props {
+  title: string
+  description?: string
+  ogImage?: string
+}
+
+const {
+  title,
+  description = 'Керим Новрузов — продуктовый дизайнер. Кейсы, заметки о продуктовом дизайне и UX/UI.',
+  ogImage = '/images/og.svg',
+} = Astro.props
+
+const fullTitle = title === 'Керим Новрузов' ? title : `${title} — Керим Новрузов`
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#da755b" />
+    <title>{fullTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null
+      const theme = stored ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      document.documentElement.setAttribute('data-theme', theme)
+    </script>
+  </head>
+  <body class="min-h-[100dvh] overflow-x-hidden antialiased">
+    <NavBar />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { animate, onScroll, stagger } from 'animejs'
+
+      function reveal() {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const elements = document.querySelectorAll<HTMLElement>('.will-reveal')
+        if (!elements.length) return
+        if (reduce) {
+          elements.forEach(el => {
+            el.style.opacity = '1'
+            el.style.transform = 'none'
+            el.style.filter = 'none'
+          })
+          return
+        }
+        animate(elements, {
+          opacity: [0.001, 1],
+          translateY: [20, 0],
+          filter: ['blur(4px)', 'blur(0px)'],
+          duration: 300,
+          delay: stagger(120),
+          ease: 'cubicBezier(0.25, 0.1, 0.25, 1)',
+          autoplay: onScroll({ threshold: 0.08 }),
+        })
+      }
+
+      reveal()
+      document.addEventListener('astro:page-load', reveal)
+    </script>
+  </body>
+</html>

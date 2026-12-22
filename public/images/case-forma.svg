@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <rect width="1200" height="750" fill="#f2f0e3"/>
+  <rect x="60" y="60" width="1080" height="630" rx="24" fill="#faf9f2" stroke="#2e2e2e" stroke-opacity="0.14" stroke-width="2"/>
+  <text x="110" y="130" font-family="sans-serif" font-size="20" font-weight="600" fill="#2e2e2e" opacity="0.55">FORMA · CONFIGURATOR</text>
+  <text x="110" y="205" font-family="Georgia,serif" font-size="56" fill="#2e2e2e">Соберите свой диван</text>
+  <rect x="110" y="255" width="570" height="360" rx="20" fill="#e8e5d6"/>
+  <rect x="165" y="360" width="460" height="120" rx="28" fill="#c9bfa8" stroke="#2e2e2e" stroke-opacity="0.15" stroke-width="2"/>
+  <rect x="185" y="315" width="420" height="70" rx="22" fill="#d8ceb8" stroke="#2e2e2e" stroke-opacity="0.15" stroke-width="2"/>
+  <rect x="150" y="395" width="40" height="110" rx="16" fill="#b9ae96"/>
+  <rect x="600" y="395" width="40" height="110" rx="16" fill="#b9ae96"/>
+  <text x="735" y="285" font-family="sans-serif" font-size="16" font-weight="600" fill="#2e2e2e" opacity="0.55">ТКАНЬ</text>
+  <circle cx="760" cy="335" r="24" fill="#d8ceb8" stroke="#2e2e2e" stroke-width="3"/>
+  <circle cx="835" cy="335" r="24" fill="#8a9c8f"/>
+  <circle cx="910" cy="335" r="24" fill="#a86b56"/>
+  <circle cx="985" cy="335" r="24" fill="#5f6f87"/>
+  <text x="735" y="415" font-family="sans-serif" font-size="16" font-weight="600" fill="#2e2e2e" opacity="0.55">РАЗМЕР</text>
+  <rect x="735" y="435" width="90" height="50" rx="10" fill="#f2f0e3" stroke="#2e2e2e" stroke-opacity="0.2"/>
+  <text x="780" y="466" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#2e2e2e">180 см</text>
+  <rect x="840" y="435" width="90" height="50" rx="10" fill="#63f78b"/>
+  <text x="885" y="466" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#2e2e2e">220 см</text>
+  <rect x="945" y="435" width="90" height="50" rx="10" fill="#f2f0e3" stroke="#2e2e2e" stroke-opacity="0.2"/>
+  <text x="990" y="466" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#2e2e2e">260 см</text>
+  <rect x="735" y="525" width="300" height="90" rx="14" fill="#2e2e2e"/>
+  <text x="760" y="563" font-family="sans-serif" font-size="15" fill="#f2f0e3" opacity="0.7">Итого · 220 × 95 см</text>
+  <text x="760" y="595" font-family="sans-serif" font-size="26" font-weight="700" fill="#f2f0e3">124 900 ₽</text>
+</svg>

@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { posts } from '../../data/posts'
+
+export function getStaticPaths() {
+  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }))
+}
+
+const { post } = Astro.props
+const related = posts.filter(p => p.slug !== post.slug).slice(0, 2)
+---
+
+<Layout title={post.title} description={post.excerpt}>
+
+  <article class="container pt-12 md:pt-20">
+    <a href="/blog" class="zen-link inline-flex items-center gap-2 text-sm font-medium">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M19 12H5m6 6-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Все статьи
+    </a>
+
+    <header class="mt-10 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <span class="font-semibold uppercase tracking-wider text-coral">{post.category}</span>
+        <span class="opacity-45">·</span>
+        <time datetime={post.date} class="opacity-60">
+          {new Date(post.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </time>
+        <span class="opacity-45">·</span>
+        <span class="opacity-60">{post.readingTime}</span>
+      </div>
+      <h1 class="will-reveal font-display mt-5 text-5xl leading-[0.98] font-medium md:text-7xl">
+        {post.title}
+      </h1>
+      <p class="will-reveal mt-6 text-lg leading-relaxed opacity-75">{post.excerpt}</p>
+    </header>
+
+    <div class="prose-article mt-14 md:mt-16" set:html={post.content} />
+
+    {related.length > 0 && (
+      <section class="mt-20 border-t border-[var(--zen-border)] pt-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-coral">Читать дальше</p>
+        <h2 class="font-display mt-2 text-3xl font-medium">Ещё заметки</h2>
+        <div class="mt-8 divide-y divide-[var(--zen-border)] border-y border-[var(--zen-border)]">
+          {related.map(next => (
+            <a href={`/blog/${next.slug}`} class="group flex flex-col gap-1 py-5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-coral">{next.category}</span>
+              <span class="font-accent text-xl font-semibold transition-colors group-hover:text-coral">
+                {next.title}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+</Layout>
