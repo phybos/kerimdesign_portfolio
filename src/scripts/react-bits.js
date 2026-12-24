@@ -20,26 +20,31 @@ export function splitText(root, { selector = '.w', stagger = 55, delay = 0 } = {
 }
 
 /* ── Fade Content / Scroll Reveal: section entrance on scroll ── */
-export function revealOnScroll(elements, { threshold = 0.08 } = {}) {
+export function revealOnScroll(elements, { threshold = 0.06, stagger = 70 } = {}) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    elements.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none' })
+    elements.forEach(el => {
+      el.style.opacity = '1'
+      el.style.transform = 'none'
+      el.style.filter = 'none'
+    })
     return
   }
   const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return
+    const visible = entries.filter(entry => entry.isIntersecting)
+    visible.forEach((entry, index) => {
       const el = entry.target
+      el.style.transitionDelay = `${index * stagger}ms`
       el.style.opacity = '1'
       el.style.transform = 'translateY(0)'
       el.style.filter = 'blur(0)'
       io.unobserve(el)
     })
-  }, { threshold })
+  }, { threshold, rootMargin: '0px 0px -24px 0px' })
   elements.forEach(el => {
     el.style.opacity = '0'
-    el.style.transform = 'translateY(18px)'
-    el.style.filter = 'blur(3px)'
-    el.style.transition = 'opacity .45s ease, transform .55s cubic-bezier(.23,1,.32,1), filter .45s ease'
+    el.style.transform = 'translateY(20px)'
+    el.style.filter = 'blur(4px)'
+    el.style.transition = 'opacity .6s ease, transform .7s cubic-bezier(.23,1,.32,1), filter .6s ease'
     io.observe(el)
   })
 }

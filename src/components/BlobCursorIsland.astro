@@ -13,21 +13,33 @@ import BlobCursor from "./react/BlobCursor.jsx";
 </div>
 
 <script>
-    const host = document.querySelector(".blob-cursor-host");
-    const coarse = matchMedia("(pointer: coarse)").matches;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (host && (coarse || reduce)) {
-        host.remove();
-    } else {
-        // Activate the custom cursor only once WebGL is ready; otherwise keep
-        // the native cursor so the page never becomes unusable.
+    function setupBlobCursor() {
+        const host = document.querySelector(".blob-cursor-host");
+        if (!host) return;
+        const coarse = matchMedia("(pointer: coarse)").matches;
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (coarse || reduce) {
+            host.remove();
+            document.documentElement.classList.remove("has-blob-cursor");
+            document.body.classList.remove("has-blob-cursor");
+            document.documentElement.style.cursor = "";
+            document.body.style.cursor = "";
+            return;
+        }
         const activate = () => {
             if (host.querySelector("canvas.blob-cursor-canvas")) {
                 document.documentElement.classList.add("has-blob-cursor");
-            } else {
-                setTimeout(activate, 100);
+                document.body.classList.add("has-blob-cursor");
+                document.documentElement.style.cursor = "none";
+                document.body.style.cursor = "none";
+                observer.disconnect();
             }
         };
+        const observer = new MutationObserver(activate);
+        observer.observe(host, { childList: true, subtree: true });
         activate();
+        setTimeout(() => observer.disconnect(), 15000);
     }
+    setupBlobCursor();
+    document.addEventListener("astro:page-load", setupBlobCursor);
 </script>

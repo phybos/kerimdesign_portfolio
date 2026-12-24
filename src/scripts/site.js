@@ -140,7 +140,12 @@ function init() {
 
   const about = document.querySelector('.about__text')
   if (about) splitText(about, { stagger: 38, delay: 250 })
-  revealOnScroll(document.querySelectorAll('.rb-reveal'))
+
+  // Smooth entrance for every top-level block on the page
+  const revealTargets = document.querySelectorAll(
+    '.rb-reveal, .statusbar, .about__actions, .works__head, .articles, .services > .section-label, .services__list, .page-cta, .footer-links, .back-link, .article-row, .article-body'
+  )
+  revealOnScroll([...new Set(revealTargets)], { threshold: 0.04, stagger: 60 })
   magnetize(document.querySelector('.about .btn'))
   spotlightCards(document.querySelectorAll('.card'))
   clickSpark()

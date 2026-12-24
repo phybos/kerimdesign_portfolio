@@ -43,7 +43,10 @@ button { font: inherit }
 .blob-cursor-host { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
 .blob-cursor-host .blob-cursor { position: absolute; inset: 0; }
 html.has-blob-cursor,
-html.has-blob-cursor * { cursor: none !important; }
+html.has-blob-cursor body,
+html.has-blob-cursor *,
+body.has-blob-cursor,
+body.has-blob-cursor * { cursor: none !important; }
 
 /* ── section labels ── */
 .section-label {
