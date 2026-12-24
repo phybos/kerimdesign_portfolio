@@ -56,26 +56,33 @@ const prefix = lang === "ru" ? "" : "/en";
                     <p class="clock" id="clock" aria-label="Current time">
                         --:--:--
                     </p>
-                    <div class="lang-split" role="group" aria-label="Language">
+                    <div
+                        class="lang-split"
+                        role="group"
+                        aria-label="Language"
+                        data-slot="button-group"
+                    >
                         <button
                             type="button"
+                            data-slot="button"
                             data-lang-toggle="ru"
-                            class:list={[
-                                "lang-split__btn",
-                                lang === "ru" && "is-active",
-                            ]}
+                            class="lang-split__btn"
+                            data-active={lang === "ru" ? "true" : undefined}
                             aria-pressed={lang === "ru"}
                         >
                             RU
                         </button>
-                        <span class="lang-split__div" aria-hidden="true"></span>
+                        <span
+                            class="lang-split__div"
+                            role="separator"
+                            aria-orientation="vertical"
+                        ></span>
                         <button
                             type="button"
+                            data-slot="button"
                             data-lang-toggle="en"
-                            class:list={[
-                                "lang-split__btn",
-                                lang === "en" && "is-active",
-                            ]}
+                            class="lang-split__btn"
+                            data-active={lang === "en" ? "true" : undefined}
                             aria-pressed={lang === "en"}
                         >
                             EN

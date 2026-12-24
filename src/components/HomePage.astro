@@ -12,9 +12,9 @@ const prefix = lang === "ru" ? "" : "/en";
 
 <Layout lang={lang}>
     <!-- about -->
-    <section class="about" aria-label="About">
+    <section class="about" aria-label={tr.aboutLabel}>
         <a class="section-label section-label--link" href={`${prefix}/about`}>
-            About
+            {tr.aboutLabel}
             <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M3 8h10" />
                 <path d="M8.5 3.5 13 8l-4.5 4.5" />
@@ -23,33 +23,32 @@ const prefix = lang === "ru" ? "" : "/en";
         <p class="about__text">
             <span class="dim">{tr.about.prefix} </span>
             <span class="signature">{tr.about.name}</span>
-            <span class="dim">, {tr.about.role} </span>
+            <span class="dim"> — {tr.about.role} </span>
             <span class="glue">
                 <span class="ico ico--framer" aria-hidden="true">
                     <img
-                        src="/ref/assets/img/framer-logo.png"
-                        width="24"
-                        height="24"
+                        src="/icons/framer.svg"
+                        width="14"
+                        height="14"
                         alt=""
                     />
                 </span>
-                <span class="dim"> </span>
                 <a
                     class="lnk"
-                    href="https://t.me/owerfl"
+                    href="https://www.framer.com/"
                     target="_blank"
                     rel="noopener"
                 >
-                    {lang === "ru" ? "UX/UI-дизайнер" : "Framer expert"}
+                    {lang === "ru" ? "UX/UI-дизайнер" : "UX/UI designer"}
                 </a>
             </span>
             <span class="dim">. {tr.about.past} </span>
             <span class="glue">
-                <span class="mark mark--mollie" aria-hidden="true">
+                <span class="ico ico--gloorpy" aria-hidden="true">
                     <img
-                        src="/ref/assets/img/mollie-mark.png"
-                        width="10"
-                        height="10"
+                        src="/icons/gloorpy.svg"
+                        width="16"
+                        height="16"
                         alt=""
                     />
                 </span>
@@ -64,6 +63,9 @@ const prefix = lang === "ru" ? "" : "/en";
             </span>
             <span class="dim">, </span>
             <span class="glue">
+                <span class="ico ico--deck" aria-hidden="true">
+                    <img src="/icons/deck.png" width="16" height="16" alt="" />
+                </span>
                 <a
                     class="lnk"
                     href="https://deck.lc"
@@ -75,7 +77,14 @@ const prefix = lang === "ru" ? "" : "/en";
             </span>
             <span class="dim">, </span>
             <span class="glue">
-                <span class="mark mark--dalen" aria-hidden="true"></span>
+                <span class="ico ico--robokassa" aria-hidden="true">
+                    <img
+                        src="/icons/robokassa.png"
+                        width="16"
+                        height="16"
+                        alt=""
+                    />
+                </span>
                 <a
                     class="lnk"
                     href="https://robokassa.com"
@@ -152,25 +161,5 @@ const prefix = lang === "ru" ? "" : "/en";
                 </div>
             ))}
         </div>
-    </section>
-
-    <!-- article teaser -->
-    <section class="articles">
-        <a class="section-label section-label--link" href={`${prefix}/blog`}>
-            {tr.blog.title}
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 8h10" />
-                <path d="M8.5 3.5 13 8l-4.5 4.5" />
-            </svg>
-        </a>
-        <p class="article-row__excerpt" style="margin-top:12px">
-            {tr.blog.empty}{" "}
-            <a
-                class="section-label section-label--link"
-                href={`${prefix}/blog`}
-            >
-                {tr.blog.all} →
-            </a>
-        </p>
     </section>
 </Layout>

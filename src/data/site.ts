@@ -6,6 +6,7 @@ export interface Translation {
   meta: { title: string; description: string }
   status: string
   city: string
+  aboutLabel: string
   about: { prefix: string; name: string; role: string; past: string; open: string }
   actions: { call: string; mail: string }
 
@@ -24,12 +25,13 @@ export const t: Record<Lang, Translation> = {
     meta: { title: 'Керим Новрузов — продуктовый дизайнер', description: 'Портфолио продуктового дизайнера Керима Новрузова: кейсы, статьи и UX/UI.' },
     status: 'Открыт к работе',
     city: 'Казань',
+    aboutLabel: 'Обо мне',
     about: {
       prefix: 'Меня зовут',
-      name: 'Керим Новрузов',
-      role: 'продуктовый дизайнер и разработчик',
+      name: 'Керим',
+      role: 'я продуктовый дизайнер и разработчик',
       past: 'Ранее работал с',
-      open: 'Открыт к фриланс-проектам и частичной занятости. Если хотите улучшить свой цифровой продукт — давайте поговорим.',
+      open: 'Открыт к проектам. Если хотите улучшить свой цифровой продукт — давайте обсудим.',
     },
     actions: { call: 'Связаться', mail: 'Написать письмо' },
 
@@ -102,12 +104,13 @@ export const t: Record<Lang, Translation> = {
     meta: { title: 'Kerim Novruzov — Product Designer', description: 'Portfolio of product designer Kerim Novruzov: case studies, articles and UX/UI.' },
     status: 'Open for work',
     city: 'Kazan',
+    aboutLabel: 'About',
     about: {
       prefix: 'My name is',
-      name: 'Kerim Novruzov',
+      name: 'Kerim',
       role: 'a product designer and developer',
       past: 'I previously worked with',
-      open: "Open to freelance projects and part-time opportunities. If you're looking to level up your digital product, let's talk.",
+      open: "Open to projects. If you're looking to level up your digital product, let's talk.",
     },
     actions: { call: 'Book a call', mail: 'Send a mail' },
 

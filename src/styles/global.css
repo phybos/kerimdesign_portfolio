@@ -60,22 +60,28 @@ button { font: inherit }
 .statusbar__city { font-size: 15px; color: var(--ink-70); white-space: nowrap }
 .statusbar__divider { width: 2px; height: 12px; border-radius: 36px; background: var(--line); flex: none }
 .clock { color: var(--clock); font-size: 16px; font-variant-numeric: tabular-nums }
-/* Split-button language switch, styled like the primary CTA pill */
+/* shadcn-style ButtonGroup split button in the primary black CTA style */
 .lang-split {
   display: inline-flex; align-items: stretch; margin-left: 14px;
-  border-radius: 186px; background: var(--ink); color: var(--on-ink);
-  overflow: hidden; isolation: isolate; flex: none;
+  height: 32px; border-radius: 186px; background: var(--ink);
+  color: var(--on-ink); overflow: hidden; isolation: isolate; flex: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
 }
 .lang-split__btn {
-  position: relative; border: 0; background: transparent; cursor: pointer;
-  padding: 6px 11px; font-size: 11px; line-height: 1.2; letter-spacing: .08em;
-  color: rgba(255,255,255,.55); transition: color .2s var(--ease), background .2s var(--ease);
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; background: transparent; cursor: pointer;
+  padding: 0 12px; min-width: 40px;
+  font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: .04em;
+  color: rgba(255,255,255,.6);
+  transition: color .18s var(--ease), background .18s var(--ease);
 }
-.lang-split__btn:hover { color: #fff }
-.lang-split__btn.is-active { color: var(--ink); background: #fff; font-weight: 600 }
-.lang-split__div { width: 1px; background: rgba(255,255,255,.22); margin: 5px 0 }
-.lang-split__btn.is-active + .lang-split__div,
-.lang-split__div + .lang-split__btn.is-active { background: transparent }
+.lang-split__btn:hover { color: #fff; background: rgba(255,255,255,.08) }
+.lang-split__btn[data-active] { color: var(--on-ink); background: #fff }
+.lang-split__btn[data-active]:hover { background: #fff; color: var(--ink) }
+.lang-split__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px }
+.lang-split__div { width: 1px; background: rgba(255,255,255,.22); margin: 6px 0 }
+.lang-split__btn[data-active] + .lang-split__div,
+.lang-split__div + .lang-split__btn[data-active] { background: transparent }
 
 /* ── about ── */
 .about { margin-bottom: 80px }
@@ -85,11 +91,11 @@ button { font: inherit }
 .about__text .lnk { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .2s var(--ease) }
 .about__text .lnk:hover { color: var(--ink-40) }
 .about__text .glue { white-space: nowrap }
-.about__text .mark, .about__text .ico { display: inline-flex; vertical-align: -3px; width: 17px; height: 17px; margin-right: 3px }
-.about__text .ico--framer { width: 15px; height: 15px }
-.about__text .ico img, .about__text .mark { width: 100%; height: 100%; object-fit: contain }
-.about__text .mark--mollie { width: 10px; height: 10px; border-radius: 2px; background: #000; padding: 2px }
-.about__text .mark--dalen { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #f5a, #49f) }
+.about__text .ico { display: inline-flex; vertical-align: -3px; width: 16px; height: 16px; margin-right: 4px }
+.about__text .ico--framer { width: 13px; height: 13px; vertical-align: -2px }
+.about__text .ico--gloorpy, .about__text .ico--deck, .about__text .ico--robokassa { border-radius: 4px; overflow: hidden }
+.about__text .ico img { width: 100%; height: 100%; object-fit: contain; display: block }
+.about__text .ico--deck img, .about__text .ico--robokassa img { border-radius: 4px }
 .about__text .w { display: inline }
 .about__actions { display: flex; align-items: center; gap: 22px; margin-top: 28px }
 .lnk--16 { font-size: 16px; line-height: 1.2; text-underline-offset: 4px }
@@ -229,19 +235,37 @@ button { font: inherit }
 
 /* ── responsive ── */
 @media (max-width: 809px) {
-  .page { padding: 0 20px 80px }
-  .statusbar { margin: 24px 0 56px }
+  .page { padding: 0 20px 72px }
+  .statusbar { margin: 24px 0 48px }
   .statusbar__row { flex-wrap: wrap; gap: 10px }
   .statusbar__side--start { flex: 1 1 auto }
   .statusbar__side--end { flex: 0 0 auto }
-  .lang-split { margin-left: 0 }
-  .about, .works, .services { margin-bottom: 56px }
-  .about__text { font-size: 17px }
-  .lang-split { margin-left: 8px }
-  .lang-split__btn { padding: 5px 9px }
+  .statusbar__divider, .clock { display: none }
+  .lang-split { margin-left: auto }
+  .lang-split__btn { padding: 0 10px; min-width: 36px }
+  .about, .works, .services { margin-bottom: 52px }
+  .about__text { font-size: 17px; line-height: 1.45 }
+  .about__actions { gap: 18px; flex-wrap: wrap; margin-top: 24px }
   .works__container { gap: 14px }
   .work-row { grid-template-columns: 1fr; gap: 14px }
-  .service { grid-template-columns: 28px 1fr }
+  .card { aspect-ratio: 16 / 10 }
+  .card__open { opacity: 1; width: 28px; height: 28px }
+  .service { grid-template-columns: 28px 1fr; gap: 10px; padding: 16px 0 }
   .service__desc { grid-column: 2; margin-top: 4px }
-  .card__label { font-size: 14px }
+  .page-cta { text-align: left }
+  .sheet__panel { width: 100% }
+  .sheet__body { padding: 24px 20px 0 }
+  .sheet__title { font-size: 28px }
+  .sheet__row { grid-template-columns: 78px 1fr }
+}
+
+@media (max-width: 420px) {
+  .page { padding: 0 16px 60px }
+  .statusbar { margin: 18px 0 40px }
+  .status__label, .statusbar__city { font-size: 14px }
+  .about__text { font-size: 16px }
+  .about__text .glue { white-space: normal }
+  .about__actions { align-items: flex-start; flex-direction: column }
+  .card__label { font-size: 13px; bottom: 10px }
+  .lang-split { height: 30px }
 }
