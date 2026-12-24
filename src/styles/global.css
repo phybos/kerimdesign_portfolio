@@ -127,11 +127,11 @@ html.has-blob-cursor * { cursor: none !important; }
   .btn:hover .btn__shine { transform: translateX(148px) rotate(20deg) }
 }
 
-/* ── works (jacobschneider.design layout) ── */
+/* ── works (jacobschneider.design layout, centred in viewport) ── */
 .works {
-  width: 100vw;
-  max-width: 1200px;
-  margin-inline: calc(50% - 50vw);
+  width: min(1200px, 100vw);
+  margin-left: 50%;
+  transform: translateX(-50%);
   margin-bottom: 80px;
   display: flex;
   flex-direction: column;
@@ -221,10 +221,14 @@ html.has-blob-cursor * { cursor: none !important; }
 .sheet__scroll { height: 100%; overflow-y: auto; padding: 0 0 80px }
 .sheet__close {
   position: absolute; top: 20px; right: 20px; z-index: 5;
-  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--veil); cursor: pointer; backdrop-filter: blur(8px);
+  width: 32px; height: 32px; border-radius: 999px; border: 0;
+  background: #171717; color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background-color .15s var(--ease), transform .15s var(--ease-out);
 }
-.sheet__close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round }
+.sheet__close:hover { background: #000; transform: scale(1.05) }
+.sheet__close:active { transform: scale(.96) }
+.sheet__close svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round }
 .sheet__hero { width: 100%; aspect-ratio: 16/10; background: var(--card-bg); overflow: hidden }
 .sheet__hero .sheet__video { width: 100%; height: 100%; object-fit: cover }
 .sheet__body { padding: 32px 32px 0 }

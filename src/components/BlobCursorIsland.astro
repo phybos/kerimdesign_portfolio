@@ -13,12 +13,21 @@ import BlobCursor from "./react/BlobCursor.jsx";
 </div>
 
 <script>
+    const host = document.querySelector(".blob-cursor-host");
     const coarse = matchMedia("(pointer: coarse)").matches;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const host = document.querySelector(".blob-cursor-host");
     if (host && (coarse || reduce)) {
         host.remove();
     } else {
-        document.documentElement.classList.add("has-blob-cursor");
+        // Activate the custom cursor only once WebGL is ready; otherwise keep
+        // the native cursor so the page never becomes unusable.
+        const activate = () => {
+            if (host.querySelector("canvas.blob-cursor-canvas")) {
+                document.documentElement.classList.add("has-blob-cursor");
+            } else {
+                setTimeout(activate, 100);
+            }
+        };
+        activate();
     }
 </script>
