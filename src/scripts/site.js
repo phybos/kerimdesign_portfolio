@@ -28,12 +28,12 @@ function languageToggle() {
   })
 }
 
-/* Amsterdam clock, identical to the reference */
+/* Moscow time clock */
 function clock() {
   const el = document.getElementById('clock')
   if (!el) return
   const fmt = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Amsterdam',
+    timeZone: 'Europe/Moscow',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
   })
   const tick = () => { el.textContent = fmt.format(new Date()) }
