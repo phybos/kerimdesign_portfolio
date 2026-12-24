@@ -8,34 +8,6 @@ interface Props {
 const { lang } = Astro.props;
 const tr = t[lang];
 const prefix = lang === "ru" ? "" : "/en";
-
-/* Testimonials copied temporarily from the reference site */
-const testimonials = [
-    {
-        text: "Daniel Dalen: \".@JacobCSchneider is honestly one of the most talented web designers I've ever worked with. If you need landing pages, he's your guy.\"",
-        avatar: "/ref/assets/img/avatar-daniel-dalen.png",
-        link: "https://x.com/Danieldalen/status/1997968939041906960",
-        underlined: "Daniel Dalen:",
-    },
-    {
-        text: "Jorn van Dijk: Dope work!",
-        avatar: "/ref/assets/img/avatar-2.png",
-        link: "",
-        underlined: "",
-    },
-    {
-        text: "Ben Smith: Jacob has an unmatched eye for detail. His ability to turn ideas into reality proves his skill level as a designer. I needed a landing page that went beyond aesthetic, something that truly converts—and he delivered.",
-        avatar: "/ref/assets/img/avatar-3.png",
-        link: "",
-        underlined: "",
-    },
-    {
-        text: 'Tommy Geoco: "I would hire this guy in a heartbeat"',
-        avatar: "/ref/assets/img/avatar-4.png",
-        link: "https://x.com/JacobCSchneider/status/1974901613182730538",
-        underlined: "Tommy Geoco:",
-    },
-];
 ---
 
 <Layout lang={lang}>
@@ -92,14 +64,6 @@ const testimonials = [
             </span>
             <span class="dim">, </span>
             <span class="glue">
-                <img
-                    class="mark mark--antler"
-                    src="/ref/assets/img/red-antler.webp"
-                    width="17"
-                    height="17"
-                    alt=""
-                    aria-hidden="true"
-                />
                 <a
                     class="lnk"
                     href="https://deck.lc"
@@ -125,7 +89,12 @@ const testimonials = [
         </p>
         <div class="about__actions">
             <span class="magnet">
-                <a class="btn" href="mailto:hello@kerimdesign.ru">
+                <a
+                    class="btn"
+                    href="https://t.me/owerfl"
+                    target="_blank"
+                    rel="noopener"
+                >
                     <span class="btn__shine" aria-hidden="true"></span>
                     <span class="btn__label">{tr.actions.call}</span>
                 </a>
@@ -138,117 +107,51 @@ const testimonials = [
         </div>
     </section>
 
-    <!-- testimonials -->
-    <section class="testimonials" aria-label={tr.testimonialsTitle}>
-        <div class="testimonials__head">
-            <p class="section-label">{tr.testimonialsTitle}</p>
-            <div class="dots" id="dots" aria-hidden="true">
-                {testimonials.map((_, i) => (
-                    <span class:list={["dot", i === 0 && "is-active"]}></span>
-                ))}
-            </div>
-        </div>
-        <div class="slides" id="slides">
-            {testimonials.map((item, i) => (
-                <div class:list={["slide", i === 0 && "is-active"]}>
-                    <img
-                        class="slide__avatar"
-                        src={item.avatar}
-                        width="16"
-                        height="16"
-                        alt=""
-                    />
-                    <p class="slide__text">
-                        {item.link ? (
-                            <a
-                                class="slide__link"
-                                href={item.link}
-                                target="_blank"
-                                rel="noopener"
-                            >
-                                {item.underlined ? (
-                                    <span class="u">{item.underlined}</span>
-                                ) : (
-                                    ""
-                                )}
-                                {item.text.replace(item.underlined, "")}
-                            </a>
-                        ) : (
-                            item.text
-                        )}
-                    </p>
-                </div>
-            ))}
-        </div>
-        <div class="arrows">
-            <button
-                class="arrow"
-                id="prev"
-                type="button"
-                aria-label="Previous testimonial"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 12H5" />
-                    <path d="M12 19l-7-7 7-7" />
-                </svg>
-            </button>
-            <button
-                class="arrow arrow--next"
-                id="next"
-                type="button"
-                aria-label="Next testimonial"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 12H5" />
-                    <path d="M12 19l-7-7 7-7" />
-                </svg>
-            </button>
-        </div>
-    </section>
-
     <!-- works -->
     <section class="works" aria-label={tr.worksTitle}>
         <div class="works__head">
             <p class="section-label">{tr.worksTitle}</p>
         </div>
-        {Array.from({ length: Math.ceil(works.length / 2) }, (_, row) => (
-            <div class="work-row rb-reveal">
-                {works.slice(row * 2, row * 2 + 2).map((work) => (
-                    <article
-                        class="card rb-reveal"
-                        style={`--vx:${work.vx}px;--vy:${work.vy}px;--vw:${work.vw}px;--vh:${work.vh}px;--mar:${work.mar}`}
-                        data-project={work.slug}
-                    >
-                        <div class="card__media">
-                            <video
-                                src={work.video}
-                                poster={work.poster || undefined}
-                                autoplay
-                                loop
-                                muted
-                                playsinline
-                            ></video>
-                        </div>
-                        <p class="card__label">{work.label}</p>
-                        <button
-                            class="card__open"
-                            type="button"
-                            aria-haspopup="dialog"
-                            aria-label={`Open project: ${work.label}`}
+        <div class="works__container rb-reveal">
+            {Array.from({ length: Math.ceil(works.length / 2) }, (_, row) => (
+                <div class="work-row">
+                    {works.slice(row * 2, row * 2 + 2).map((work) => (
+                        <article
+                            class="card rb-reveal"
+                            style={`--vx:${work.vx}px;--vy:${work.vy}px;--vw:${work.vw}px;--vh:${work.vh}px;--mar:${work.mar}`}
+                            data-project={work.slug}
                         >
-                            <span class="card__expand">
-                                <svg viewBox="0 0 16 16" aria-hidden="true">
-                                    <path d="M9.5 2.5h4v4" />
-                                    <path d="M13.5 2.5l-5 5" />
-                                    <path d="M6.5 13.5h-4v-4" />
-                                    <path d="M2.5 13.5l5-5" />
-                                </svg>
-                            </span>
-                        </button>
-                    </article>
-                ))}
-            </div>
-        ))}
+                            <div class="card__media">
+                                <video
+                                    src={work.video}
+                                    poster={work.poster || undefined}
+                                    autoplay
+                                    loop
+                                    muted
+                                    playsinline
+                                ></video>
+                            </div>
+                            <p class="card__label">{work.label}</p>
+                            <button
+                                class="card__open"
+                                type="button"
+                                aria-haspopup="dialog"
+                                aria-label={`Open project: ${work.label}`}
+                            >
+                                <span class="card__expand">
+                                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                                        <path d="M9.5 2.5h4v4" />
+                                        <path d="M13.5 2.5l-5 5" />
+                                        <path d="M6.5 13.5h-4v-4" />
+                                        <path d="M2.5 13.5l5-5" />
+                                    </svg>
+                                </span>
+                            </button>
+                        </article>
+                    ))}
+                </div>
+            ))}
+        </div>
     </section>
 
     <!-- article teaser -->

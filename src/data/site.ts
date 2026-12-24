@@ -8,7 +8,7 @@ export interface Translation {
   city: string
   about: { prefix: string; name: string; role: string; past: string; open: string }
   actions: { call: string; mail: string }
-  testimonialsTitle: string
+
   worksTitle: string
   servicesTitle: string
   services: { name: string; desc: string }[]
@@ -32,14 +32,14 @@ export const t: Record<Lang, Translation> = {
       open: 'Открыт к фриланс-проектам и частичной занятости. Если хотите улучшить свой цифровой продукт — давайте поговорим.',
     },
     actions: { call: 'Связаться', mail: 'Написать письмо' },
-    testimonialsTitle: 'Отзывы',
+
     worksTitle: 'Работы',
     servicesTitle: 'Услуги',
     services: [
-      { name: 'Веб-дизайн', desc: 'Интерфейсы, которые быстро читаются и подталкивают к следующему шагу.' },
-      { name: 'Бренд-дизайн', desc: 'Айдентика, типографика и цвет, которые работают везде.' },
-      { name: 'Разработка', desc: 'HTML, CSS и JavaScript там, где конструктора недостаточно.' },
+      { name: 'Продуктовый дизайн', desc: 'UX/UI, аналитика и пользовательские сценарии, которые приводят к результату.' },
+      { name: 'Графический дизайн', desc: 'Визуальные системы, типографика и графика для цифровых и печатных носителей.' },
       { name: 'Дизайн-системы', desc: 'Токены и компоненты, которые синхронизируют дизайн и код.' },
+      { name: 'Веб-дизайн', desc: 'Интерфейсы, которые быстро читаются и подталкивают к следующему шагу.' },
     ],
     cta: 'Связаться',
     labels: {
@@ -110,14 +110,14 @@ export const t: Record<Lang, Translation> = {
       open: "Open to freelance projects and part-time opportunities. If you're looking to level up your digital product, let's talk.",
     },
     actions: { call: 'Book a call', mail: 'Send a mail' },
-    testimonialsTitle: 'Testimonials',
+
     worksTitle: 'Works',
     servicesTitle: 'Services',
     services: [
-      { name: 'Web design', desc: 'Layouts that read fast and make the next step obvious.' },
-      { name: 'Brand design', desc: 'Identity, type and colour that hold together everywhere.' },
-      { name: 'Code development', desc: 'Custom HTML, CSS and JavaScript for when a builder is not enough.' },
+      { name: 'Product design', desc: 'UX/UI, analytics and user flows that lead to real outcomes.' },
+      { name: 'Graphic design', desc: 'Visual systems, typography and graphics for digital and print.' },
       { name: 'Design systems', desc: 'Tokens and components that keep design and code in sync.' },
+      { name: 'Web design', desc: 'Layouts that read fast and make the next step obvious.' },
     ],
     cta: 'Book a call',
     labels: {

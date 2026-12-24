@@ -56,25 +56,25 @@ const prefix = lang === "ru" ? "" : "/en";
                     <p class="clock" id="clock" aria-label="Current time">
                         --:--:--
                     </p>
-                    <div class="lang-toggle" role="group" aria-label="Language">
+                    <div class="lang-split" role="group" aria-label="Language">
                         <button
                             type="button"
                             data-lang-toggle="ru"
                             class:list={[
-                                "lang-btn",
-                                lang === "ru" && "lang-active",
+                                "lang-split__btn",
+                                lang === "ru" && "is-active",
                             ]}
                             aria-pressed={lang === "ru"}
                         >
                             RU
                         </button>
-                        <span aria-hidden="true">/</span>
+                        <span class="lang-split__div" aria-hidden="true"></span>
                         <button
                             type="button"
                             data-lang-toggle="en"
                             class:list={[
-                                "lang-btn",
-                                lang === "en" && "lang-active",
+                                "lang-split__btn",
+                                lang === "en" && "is-active",
                             ]}
                             aria-pressed={lang === "en"}
                         >
@@ -100,7 +100,7 @@ const prefix = lang === "ru" ? "" : "/en";
                 <div class="page-cta">
                     <a
                         class="btn"
-                        href="mailto:hello@kerimdesign.ru"
+                        href="https://t.me/owerfl"
                         target="_blank"
                         rel="noopener"
                     >
