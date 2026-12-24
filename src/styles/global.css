@@ -60,28 +60,36 @@ button { font: inherit }
 .statusbar__city { font-size: 15px; color: var(--ink-70); white-space: nowrap }
 .statusbar__divider { width: 2px; height: 12px; border-radius: 36px; background: var(--line); flex: none }
 .clock { color: var(--clock); font-size: 16px; font-variant-numeric: tabular-nums }
-/* shadcn-style ButtonGroup split button in the primary black CTA style */
-.lang-split {
-  display: inline-flex; align-items: stretch; margin-left: 14px;
-  height: 32px; border-radius: 186px; background: var(--ink);
-  color: var(--on-ink); overflow: hidden; isolation: isolate; flex: none;
-  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+/* Untitled UI ButtonGroup — button-group.tsx (sm) */
+.untitled-button-group {
+  position: relative; z-index: 0; display: inline-flex; width: max-content;
+  margin-left: 14px; flex: none; gap: 0;
+  border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.06);
 }
-.lang-split__btn {
-  position: relative; display: inline-flex; align-items: center; justify-content: center;
-  border: 0; background: transparent; cursor: pointer;
-  padding: 0 12px; min-width: 40px;
-  font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: .04em;
-  color: rgba(255,255,255,.6);
-  transition: color .18s var(--ease), background .18s var(--ease);
+.untitled-button-group__item {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; font-family: inherit; font-weight: 600; white-space: nowrap;
+  cursor: pointer; font-size: 13px; line-height: 1.25;
+  padding: 6px 12px; background: var(--bg); color: var(--ink-70);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color .1s linear, color .1s linear;
 }
-.lang-split__btn:hover { color: #fff; background: rgba(255,255,255,.08) }
-.lang-split__btn[data-active] { color: var(--on-ink); background: #fff }
-.lang-split__btn[data-active]:hover { background: #fff; color: var(--ink) }
-.lang-split__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px }
-.lang-split__div { width: 1px; background: rgba(255,255,255,.22); margin: 6px 0 }
-.lang-split__btn[data-active] + .lang-split__div,
-.lang-split__div + .lang-split__btn[data-active] { background: transparent }
+.untitled-button-group__item:first-child {
+  border-radius: 7px 0 0 7px;
+  padding-right: 13px;
+}
+.untitled-button-group__item:last-child {
+  border-radius: 0 7px 7px 0;
+  margin-left: -1px;
+  padding-right: 13px;
+}
+.untitled-button-group__item:hover { background: var(--card-bg); color: var(--ink) }
+.untitled-button-group__item[data-selected] {
+  background: var(--card-bg); color: var(--ink); z-index: 1;
+}
+.untitled-button-group__item:focus-visible {
+  z-index: 10; outline: 2px solid var(--ink); outline-offset: 2px;
+}
 
 /* ── about ── */
 .about { margin-bottom: 80px }
@@ -128,23 +136,30 @@ button { font: inherit }
 .works__container { display: flex; flex-direction: column; gap: 20px }
 .work-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
 .card {
-  position: relative; overflow: hidden; border-radius: 6px;
-  background: var(--card-bg); aspect-ratio: var(--mar, 16/9); cursor: pointer;
-  outline: none; -webkit-tap-highlight-color: transparent;
+  position: relative; display: flex; flex-direction: column;
+  overflow: hidden; border-radius: 10px;
+  background: var(--card-bg); box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+  transition: box-shadow .2s var(--ease), transform .2s var(--ease-out);
 }
+.card:hover { box-shadow: inset 0 0 0 1px var(--ink-40) }
 .card:focus-visible { box-shadow: 0 0 0 2px var(--ink) }
-.card__media { width: 100%; height: 100%; overflow: hidden }
+.card__media { width: 100%; aspect-ratio: var(--mar, 16 / 9); overflow: hidden; background: var(--line) }
 .card__media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease-out) }
 .card:hover .card__media video { transform: scale(1.03) }
-.card__label { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font-size: 14px; line-height: 1.3; color: var(--ink-40); white-space: nowrap; z-index: 2 }
-.card__open {
-  position: absolute; right: 10px; top: 10px; z-index: 3;
-  width: 30px; height: 30px; border-radius: 50%; border: 0;
-  background: var(--veil); cursor: pointer; opacity: 0; transition: opacity .2s var(--ease), transform .2s var(--ease);
-  display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px);
-  pointer-events: none;
+.card__footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; background: var(--bg);
+  border-top: 1px solid var(--line);
 }
-.card:hover .card__open, .card:focus-visible .card__open { opacity: 1; transform: scale(1) }
+.card__label { font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.card__open {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0;
+  background: var(--card-bg); color: var(--ink); cursor: pointer;
+  opacity: 0; transition: opacity .2s var(--ease), transform .2s var(--ease);
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+}
+.card:hover .card__open, .card:focus-visible .card__open { opacity: 1 }
 .card__expand svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round }
 
 /* React Bits: spotlight card */
@@ -241,15 +256,15 @@ button { font: inherit }
   .statusbar__side--start { flex: 1 1 auto }
   .statusbar__side--end { flex: 0 0 auto }
   .statusbar__divider, .clock { display: none }
-  .lang-split { margin-left: auto }
-  .lang-split__btn { padding: 0 10px; min-width: 36px }
+  .untitled-button-group { margin-left: auto }
+  .untitled-button-group__item { padding: 6px 10px; font-size: 12px }
   .about, .works, .services { margin-bottom: 52px }
   .about__text { font-size: 17px; line-height: 1.45 }
   .about__actions { gap: 18px; flex-wrap: wrap; margin-top: 24px }
   .works__container { gap: 14px }
   .work-row { grid-template-columns: 1fr; gap: 14px }
-  .card { aspect-ratio: 16 / 10 }
-  .card__open { opacity: 1; width: 28px; height: 28px }
+  .card__media { aspect-ratio: 16 / 10 }
+  .card__open { opacity: 1 }
   .service { grid-template-columns: 28px 1fr; gap: 10px; padding: 16px 0 }
   .service__desc { grid-column: 2; margin-top: 4px }
   .page-cta { text-align: left }
@@ -266,6 +281,7 @@ button { font: inherit }
   .about__text { font-size: 16px }
   .about__text .glue { white-space: normal }
   .about__actions { align-items: flex-start; flex-direction: column }
-  .card__label { font-size: 13px; bottom: 10px }
-  .lang-split { height: 30px }
+  .card__footer { padding: 12px 14px }
+  .card__label { font-size: 14px }
+  .untitled-button-group__item { padding: 5px 9px }
 }

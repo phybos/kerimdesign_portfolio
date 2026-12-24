@@ -1,14 +1,29 @@
 /* Site behaviour: clock, project sheet, language switch, React Bits effects */
 import { splitText, revealOnScroll, magnetize, spotlightCards, clickSpark } from './react-bits.js'
 
-/* Language toggle: EN ↔ RU, preserves current page path */
+/* Untitled UI ButtonGroup: single-selection radiogroup with arrow keys */
 function languageToggle() {
-  document.querySelectorAll('[data-lang-toggle]').forEach(button => {
-    button.addEventListener('click', () => {
-      const next = button.dataset.langToggle === 'ru' ? 'en' : 'ru'
-      const path = location.pathname.replace(/^\/(en|ru)(?=\/|$)/, '')
-      const base = path === '' ? '/' : path
-      location.href = `/${next}${base}${location.search}`
+  const group = document.querySelector('.untitled-button-group')
+  if (!group) return
+  const buttons = [...group.querySelectorAll('[data-lang-toggle]')]
+
+  function go(next) {
+    localStorage.setItem('lang', next)
+    const path = location.pathname.replace(/^\/(en|ru)(?=\/|$)/, '')
+    const base = path === '' || path === '/' ? '' : path.replace(/^\//, '')
+    const target = next === 'en' ? `/en/${base}` : `/${base}`
+    location.href = `${target}${location.search}${location.hash}`
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => go(button.dataset.langToggle))
+    button.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+      e.preventDefault()
+      const idx = buttons.indexOf(button)
+      const other = buttons[(idx + (e.key === 'ArrowRight' ? 1 : buttons.length - 1)) % buttons.length]
+      other.focus()
+      go(other.dataset.langToggle)
     })
   })
 }
