@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { t, works, type Lang } from "../data/site";
+import BlobCursorIsland from "../components/BlobCursorIsland.astro";
 
 interface Props {
     lang: Lang;
@@ -38,6 +39,7 @@ const prefix = lang === "ru" ? "" : "/en";
             href="/ref/assets/fonts/zmjM2ePSvHOZ43x5hgbOQjVZPRM.woff2"
         />
         <script is:inline src="/ref/assets/js/gsap.min.js"></script>
+        <BlobCursorIsland />
         <script is:inline>
             (function () {
                 try {

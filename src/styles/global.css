@@ -39,6 +39,10 @@ button { font: inherit }
 
 .page { max-width: 600px; margin: 0 auto; padding: 0 24px 100px }
 
+/* BlobCursor overlay: fixed full-viewport layer behind page content */
+.blob-cursor-host { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.blob-cursor-host .blob-cursor { position: absolute; inset: 0; }
+
 /* ── section labels ── */
 .section-label {
   display: inline-flex; align-items: center; gap: 2px;

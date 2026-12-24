@@ -1,0 +1,14 @@
+---
+import BlobCursor from './react/BlobCursor.jsx'
+---
+
+<div class="blob-cursor-host" aria-hidden="true">
+  <BlobCursor client:only="react" material="chrome" color="#000000" size={28} trail={0} splash={false} hideCursor={false} />
+</div>
+
+<script>
+  const host = document.querySelector('.blob-cursor-host')
+  if (host && (matchMedia('(pointer: coarse)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    host.remove()
+  }
+</script>
