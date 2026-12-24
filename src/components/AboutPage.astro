@@ -14,7 +14,7 @@ const prefix = lang === "ru" ? "" : "/en";
 
 const bio =
     lang === "ru"
-        ? "Я Керим Новрузов — продуктовый дизайнер с 4+ годами коммерческого опыта: финтех, AI-платформы, enterprise-системы и телемедицина. В дизайне с 2019 года: графика → веб → продукт. Проектирую сложные интерфейсы и дизайн-системы на токенах, опираюсь на исследования и метрики, понимаю фронтенд и собираю интерфейсы в коде с AI-агентами."
+        ? "Я Керим Новрузов - продуктовый дизайнер с 4+ годами коммерческого опыта: финтех, AI-платформы, enterprise-системы и телемедицина. В дизайне с 2019 года: графика - веб - продукт. Проектирую сложные интерфейсы и дизайн-системы на токенах, опираюсь на исследования и метрики, понимаю фронтенд и собираю интерфейсы в коде с AI-агентами."
         : "I'm Kerim Novruzov, a product designer with 4+ years of commercial experience across fintech, AI platforms, enterprise systems and telemedicine. I've been designing since 2019: graphics → web → product. I build complex interfaces and token-based design systems grounded in research and metrics, and I ship interfaces in code with AI agents.";
 
 const timeline =
@@ -96,10 +96,7 @@ const timeline =
 
     <section class="about" style="margin-bottom:0">
         <p class="section-label">About</p>
-        <p class="about__text rb-reveal">
-            <span class="signature">{tr.about.name}</span>
-            <span class="dim"> — {bio}</span>
-        </p>
+        <p class="about__text rb-reveal">{bio}</p>
     </section>
 
     <section style="margin-top:72px">

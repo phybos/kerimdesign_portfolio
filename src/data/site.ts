@@ -33,7 +33,7 @@ export const t: Record<Lang, Translation> = {
       past: 'Ранее работал с',
       open: 'Открыт к проектам. Если хотите улучшить свой цифровой продукт — давайте обсудим.',
     },
-    actions: { call: 'Связаться', mail: 'Написать письмо' },
+    actions: { call: 'Написать в telegram', mail: 'Написать письмо' },
 
     worksTitle: 'Работы',
     servicesTitle: 'Услуги',
@@ -43,7 +43,7 @@ export const t: Record<Lang, Translation> = {
       { name: 'Дизайн-системы', desc: 'Токены и компоненты, которые синхронизируют дизайн и код.' },
       { name: 'Веб-дизайн', desc: 'Интерфейсы, которые быстро читаются и подталкивают к следующему шагу.' },
     ],
-    cta: 'Связаться',
+    cta: 'Написать в telegram',
     labels: {
       about: 'О проекте', details: 'Детали', role: 'Роль', client: 'Клиент', with: 'С',
       year: 'Год', type: 'Тип', elsewhere: 'Где ещё', live: 'Сайт', case: 'Открыть кейс',
@@ -112,7 +112,7 @@ export const t: Record<Lang, Translation> = {
       past: 'I previously worked with',
       open: "Open to projects. If you're looking to level up your digital product, let's talk.",
     },
-    actions: { call: 'Book a call', mail: 'Send a mail' },
+    actions: { call: 'Message on Telegram', mail: 'Send a mail' },
 
     worksTitle: 'Works',
     servicesTitle: 'Services',
@@ -122,7 +122,7 @@ export const t: Record<Lang, Translation> = {
       { name: 'Design systems', desc: 'Tokens and components that keep design and code in sync.' },
       { name: 'Web design', desc: 'Layouts that read fast and make the next step obvious.' },
     ],
-    cta: 'Book a call',
+    cta: 'Message on Telegram',
     labels: {
       about: 'About', details: 'Details', role: 'Role', client: 'Client', with: 'With',
       year: 'Year', type: 'Type', elsewhere: 'Elsewhere', live: 'Live site', case: 'Open case',
